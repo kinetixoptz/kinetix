@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kinetix</title>
+<meta name="description" content="Kinetix: ajustes y limpieza de Windows en un solo lugar. Gratis.">
+<meta property="og:title" content="Kinetix"><meta property="og:description" content="Windows tweaks and cleanup, all in one place. Free.">
+<link rel="icon" href="logo.png">
+<style>
+@font-face{font-family:Titulos;src:url(titulos.woff2);font-weight:100 900;font-stretch:62% 125%;font-style:italic;font-display:swap}
+@font-face{font-family:Texto;src:url(texto.woff2);font-weight:200 800;font-display:swap}
+*{box-sizing:border-box;margin:0}html{color-scheme:dark;scroll-behavior:smooth}
+body{background:#000;color:#fff;font:500 17px/1.6 Texto,'Segoe UI',sans-serif;overflow-x:hidden}
+h1,h2,.marca,.bajar{font-family:Titulos,sans-serif;font-style:italic;font-stretch:125%;font-weight:800;line-height:1.08;text-wrap:balance}
+.c{max-width:1120px;margin:auto;padding:0 24px}p{color:#cfcfcf;max-width:58ch}a{color:#fff;text-underline-offset:4px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+nav.c{display:flex;align-items:center;gap:12px;padding-top:22px;padding-bottom:22px}.marca{font-size:22px;margin-right:auto}nav img{width:42px;display:block}
+nav button{font:700 15px Texto,sans-serif;background:none;color:#fff;border:1px solid #555;border-radius:9px;padding:9px 14px;cursor:pointer}nav button:hover{border-color:#fff}
+.hero{padding-top:56px;padding-bottom:88px}h1{font-size:clamp(38px,7.4vw,86px);max-width:12ch}.hero p{font-size:20px;margin:24px 0 32px}
+.bajar{display:inline-block;background:#fff;color:#000;text-decoration:none;font-size:21px;padding:19px 30px;border-radius:12px;box-shadow:0 0 40px #ffffff40;transition:box-shadow .2s}.bajar:hover{box-shadow:0 0 64px #ffffff80}
+.nota{display:block;font-size:15px;color:#b5b5b5;margin-top:16px}
+.foto{display:block;width:100%;height:auto;border:1px solid #4a4a4a;border-radius:14px;box-shadow:0 0 70px #ffffff1c}
+.hero .foto{margin-top:60px}
+.fila{display:grid;grid-template-columns:5fr 7fr;gap:52px;align-items:center;padding:54px 0;border-top:1px solid #2c2c2c}
+h2{font-size:clamp(27px,3.6vw,40px);margin-bottom:16px}
+.info{border-top:1px solid #2c2c2c;padding:64px 0;display:grid;grid-template-columns:1fr 1fr;gap:52px}ol{padding-left:22px;color:#cfcfcf}li{margin-bottom:10px;padding-left:6px}.info p+p{margin-top:14px}
+.final{border-top:1px solid #2c2c2c;padding:72px 0 88px}.final p{margin:0 0 28px}
+@media(max-width:760px){.fila,.info{grid-template-columns:1fr;gap:28px}.hero{padding-top:28px}.bajar{font-size:18px;padding:18px 22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="c"><img src="logo.svg" alt=""><span class="marca">Kinetix</span><button id="idioma"></button></nav>
+<main class="c">
+  <section class="hero">
+    <h1 data-t="h"></h1><p data-t="sub"></p>
+    <a class="bajar" href="https://discord.gg/4r8xmn62BQ" data-t="bajar"></a>
+    <small class="nota" data-t="nota"></small>
+    <img class="foto" data-f="inicio" width="1600" height="900" alt="">
+  </section>
+  <section class="fila"><div><h2 data-t="a1"></h2><p data-t="a2"></p></div><img class="foto" data-f="opt" width="1600" height="900" alt="" loading="lazy"></section>
+  <section class="fila"><div><h2 data-t="b1"></h2><p data-t="b2"></p></div><img class="foto" data-f="juego" width="1600" height="900" alt="" loading="lazy"></section>
+  <section class="fila"><div><h2 data-t="c1"></h2><p data-t="c2"></p></div><img class="foto" data-f="red" width="1600" height="900" alt="" loading="lazy"></section>
+  <section class="info">
+    <div><h2 data-t="d1"></h2><ol><li data-t="d2"></li><li data-t="d3"></li><li data-t="d4"></li></ol></div>
+    <div><h2 data-t="e1"></h2><p data-t="e2"></p><p data-t="e3"></p></div>
+  </section>
+  <section class="final"><h2 data-t="f1"></h2><p data-t="f2"></p><a href="https://discord.gg/4r8xmn62BQ" data-t="f3"></a></section>
+</main>
+<script>
+// Textos: [español, inglés]
+const T = {
+  h:['Pon a punto tu Windows','Tune up your Windows PC'],
+  sub:['Kinetix junta en una sola app la limpieza, los ajustes para jugar y las herramientas de red de Windows.','Kinetix puts Windows cleanup, gaming settings and network tools in one app.'],
+  bajar:['Descargar gratis','Download free'], nota:['Para Windows 10 y 11 de 64 bits. No necesita instalación.','For 64-bit Windows 10 and 11. No installation needed.'],
+  a1:['Limpia lo que sobra','Clear out the junk'], a2:['Borra temporales viejos, miniaturas e informes de errores. Inicio te muestra cuánto espacio puedes liberar.','Delete old temp files, thumbnails and error reports. Home shows how much space you can free up.'],
+  b1:['Ajustes para jugar','Set up for gaming'], b2:['Activa el Modo de juego, apaga la grabación en segundo plano y quita la aceleración del mouse.','Turn on Game Mode, stop background recording and turn off mouse acceleration.'],
+  c1:['Revisa tu conexión','Check your connection'], c2:['Mide tu ping, vacía la caché DNS o renueva tu IP sin abrir la consola.','Test your ping, flush your DNS cache or renew your IP without opening a terminal.'],
+  d1:['Cómo empezar','Getting started'], d2:['Descarga Kinetix.exe y ábrelo.','Download Kinetix.exe and open it.'], d3:['Crea un punto de restauración en Copias de seguridad. Para esto, abre Kinetix como administrador.','Create a restore point under Backups. For this, run Kinetix as administrator.'], d4:['Elige los ajustes que quieras. Los que tienen riesgo te piden confirmación.','Pick the settings you want. Risky ones ask you to confirm.'],
+  e1:['Si Windows muestra un aviso','If Windows shows a warning'], e2:['Kinetix es una app nueva y todavía no tiene firma digital, así que Windows puede decir que el editor es desconocido.','Kinetix is new and is not digitally signed yet, so Windows may say the publisher is unknown.'], e3:['Descárgala solo desde esta página. Si algo no te convence, pregúntanos en Discord antes de abrirla.','Only download it from this page. If anything looks off, ask us on Discord before opening it.'],
+  f1:['¿Dudas?','Questions?'], f2:['Abre un ticket en nuestro servidor y te ayudamos.','Open a ticket in our server and we’ll help you.'], f3:['Entrar al Discord','Join the Discord']
+};
+const $$ = s => document.querySelectorAll(s);
+let en = !(navigator.language || 'es').startsWith('es');
+function pintar() {
+  document.documentElement.lang = en ? 'en' : 'es';
+  $$('[data-t]').forEach(e => e.textContent = T[e.dataset.t][+en]);
+  $$('[data-f]').forEach(e => { e.src = e.dataset.f + (en ? '-en' : '-es') + '.png'; e.alt = 'Kinetix'; });
+  document.getElementById('idioma').textContent = en ? 'Español' : 'English';
+}
+document.getElementById('idioma').onclick = () => { en = !en; pintar(); };
+pintar();
+// En GitHub Pages, el botón encuentra solo el .exe de la última versión (Releases).
+// Si usas otro hosting, escribe aquí el link directo:
+let descarga = '';
+const { hostname, pathname } = location;
+if (!descarga && hostname.endsWith('.github.io'))
+  descarga = `https://github.com/${hostname.split('.')[0]}/${pathname.split('/')[1] || hostname}/releases/latest/download/Kinetix.exe`;
+if (descarga) document.querySelector('.bajar').href = descarga;
+</script>
+</body>
+</html>
